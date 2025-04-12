@@ -1,0 +1,21 @@
+<resources>
+    <string name="app_name">Batch Uninstaller</string>
+    <string name="uninstall_selected_apps">Uninstall Selected Apps</string>
+    <string name="app_icon">App Icon</string>
+    <string name="select_app">Select App</string>
+    <string name="search">Search</string>
+    <string name="sort">Sort</string>
+    <string name="sort_by_name">Sort by Name</string>
+    <string name="sort_by_size">Sort by Size</string>
+    <string name="sort_by_install_date">Sort by Install Date</string>
+    <string name="selection">Selection</string>
+    <string name="select_all">Select All</string>
+    <string name="deselect_all">Deselect All</string>
+    <string name="uninstalling">Uninstalling apps</string>
+    <string name="uninstall_complete">Uninstallation complete</string>
+    <string name="no_apps_selected">No apps selected</string>
+    <string name="confirm_uninstall">Confirm Uninstall</string>
+    <string name="confirm_uninstall_message">Are you sure you want to uninstall the selected apps?</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+</resources>

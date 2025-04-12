@@ -1,0 +1,52 @@
+modules = ["kotlin"]
+
+[nix]
+channel = "stable-24_05"
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Android App Build and Run"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "android_app"
+
+[[workflows.workflow]]
+name = "Android App Build and Run"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "./gradlew assembleDebug && cd app/build/outputs/apk/debug && echo \"App built successfully! Debug APK is available at app/build/outputs/apk/debug/app-debug.apk\""
+waitForPort = 5000
+
+[[workflows.workflow]]
+name = "android_app"
+author = "agent"
+
+[workflows.workflow.metadata]
+agentRequireRestartOnSave = false
+
+[[workflows.workflow.tasks]]
+task = "packager.installForAll"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "./gradlew assembleDebug && ./gradlew installDebug && adb shell am start -n com.batchuninstaller/.MainActivity"
+
+[deployment]
+run = ["sh", "-c", "./gradlew assembleDebug && cd app/build/outputs/apk/debug && echo \"App built successfully! Debug APK is available at app/build/outputs/apk/debug/app-debug.apk\""]
