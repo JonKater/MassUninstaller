@@ -50,3 +50,6 @@ args = "./gradlew assembleDebug && ./gradlew installDebug && adb shell am start 
 
 [deployment]
 run = ["sh", "-c", "./gradlew assembleDebug && cd app/build/outputs/apk/debug && echo \"App built successfully! Debug APK is available at app/build/outputs/apk/debug/app-debug.apk\""]
+
+[agent]
+expertMode = true
